@@ -654,6 +654,36 @@ export const ALL_CRITERIA: Criterion[] = [
       return ['L'].includes(last);
     },
   },
+  {
+    id: 'ends-with-s',
+    title: 'Nom terminant par S',
+    shortTitle: 'Dernière lettre S',
+    subtitle: 'Lettre S',
+    category: 'letter',
+    badgeBg: '#475569',
+    badgeText: '#e879f9',
+    iconName: 'CaseSensitive',
+    difficulty: 'standard',
+    matches: (s) => {
+      const last = s.name.trim().charAt(-1).toUpperCase();
+      return ['S'].includes(last);
+    },
+  },
+  {
+    id: 'ends-with-n',
+    title: 'Nom terminant par N',
+    shortTitle: 'Dernière lettre N',
+    subtitle: 'Lettre N',
+    category: 'letter',
+    badgeBg: '#475569',
+    badgeText: '#e879f9',
+    iconName: 'CaseSensitive',
+    difficulty: 'standard',
+    matches: (s) => {
+      const last = s.name.trim().charAt(-1).toUpperCase();
+      return ['N'].includes(last);
+    },
+  },
 
   // --- NOMBRE DE LIGNES PAR ARRÊT ---
   {
