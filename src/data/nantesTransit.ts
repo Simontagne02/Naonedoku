@@ -5137,7 +5137,7 @@ export const NANTES_STATIONS: Station[] = [
     "hasTerConnection": false,
     "hasUniversity": false,
     "nearWater": false,
-    "isHistoricPerson": false,
+    "isHistoricPerson": true,
     "lat": 47.18404,
     "lon": -1.475718
   },
