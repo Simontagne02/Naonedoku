@@ -639,6 +639,21 @@ export const ALL_CRITERIA: Criterion[] = [
       return ['B', 'C', 'M'].includes(first);
     },
   },
+  {
+    id: 'ends-with-l',
+    title: 'Nom terminant par L',
+    shortTitle: 'Dernière lettre L',
+    subtitle: 'Lettre L',
+    category: 'letter',
+    badgeBg: '#475569',
+    badgeText: '#e879f9',
+    iconName: 'CaseSensitive',
+    difficulty: 'standard',
+    matches: (s) => {
+      const last = s.name.trim().charAt(-1).toUpperCase();
+      return ['B', 'C', 'M'].includes(last);
+    },
+  },
 
   // --- NOMBRE DE LIGNES PAR ARRÊT ---
   {
