@@ -684,6 +684,36 @@ export const ALL_CRITERIA: Criterion[] = [
       return ['N'].includes(last);
     },
   },
+  {
+    id: 'ends-with-t',
+    title: 'Nom terminant par T',
+    shortTitle: 'Dernière lettre T',
+    subtitle: 'Lettre T',
+    category: 'letter',
+    badgeBg: '#475569',
+    badgeText: '#e879f9',
+    iconName: 'CaseSensitive',
+    difficulty: 'standard',
+    matches: (s) => {
+      const last = s.name.trim().charAt(-1).toUpperCase();
+      return ['T'].includes(last);
+    },
+  },
+  {
+    id: 'ends-with-e',
+    title: 'Nom terminant par E',
+    shortTitle: 'Dernière lettre E',
+    subtitle: 'Lettre E',
+    category: 'letter',
+    badgeBg: '#475569',
+    badgeText: '#e879f9',
+    iconName: 'CaseSensitive',
+    difficulty: 'standard',
+    matches: (s) => {
+      const last = s.name.trim().charAt(-1).toUpperCase();
+      return ['E'].includes(last);
+    },
+  },
 
   // --- NOMBRE DE LIGNES PAR ARRÊT ---
   {
@@ -725,7 +755,7 @@ export const ALL_CRITERIA: Criterion[] = [
   {
     id: 'lines-count-3',
     title: 'Grand pôle desservi par 3 lignes',
-    shortTitle: '3 lignes',
+    shortTitle: 'Exactement 3 lignes',
     subtitle: 'Pôle d’échange majeur',
     category: 'feature',
     badgeBg: '#581c87',
@@ -737,7 +767,7 @@ export const ALL_CRITERIA: Criterion[] = [
   {
     id: 'lines-count-4',
     title: 'Grand pôle desservi par 4 lignes',
-    shortTitle: '4 lignes',
+    shortTitle: 'Exactement 4 lignes',
     subtitle: 'Pôle d’échange majeur',
     category: 'feature',
     badgeBg: '#581c87',
