@@ -106,9 +106,11 @@ const CURATED_GRIDS: { rowIds: string[]; colIds: string[] }[] = [
   },
   {
     rowIds: ['color-green', 'color-blue', 'color-orange'],
-    colIds: ['commune-nantes', 'near-water', 'is-terminus'],
+    colIds: ['lines-count-2', 'near-water', 'is-terminus'],
   },
 ];
+
+const MAX_CELL_SOLUTIONS = 50;
 
 // Cache des stations par critère pour des performances optimales lors de la génération
 const criteriaStationsCache = new Map<string, Station[]>();
@@ -141,6 +143,7 @@ function hasDuplicateStationSets(criteria: Criterion[]): boolean {
 /**
  * Vérifie que pour deux critères C1 et C2 d'une case :
  * - Il existe au moins une station qui valide les deux critères (intersection non vide)
+ * - Il n'y a pas plus de 50 solutions possibles pour la case
  * - Les solutions de C1 ne sont pas entièrement incluses dans C2 (C1 n'est pas un sous-ensemble de C2)
  * - Les solutions de C2 ne sont pas entièrement incluses dans C1 (C2 n'est pas un sous-ensemble de C1)
  *
@@ -159,8 +162,8 @@ export function isValidCriteriaPair(
 
   const matches = s1.filter((s) => crit2.matches(s));
 
-  // 1. Il doit y avoir au moins une solution valide commune
-  if (matches.length === 0) {
+  // 1. Il doit y avoir au moins une solution valide commune et au maximum 50
+  if (matches.length === 0 || matches.length > MAX_CELL_SOLUTIONS) {
     return { valid: false, matches: [] };
   }
 
