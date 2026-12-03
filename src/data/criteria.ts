@@ -649,10 +649,7 @@ export const ALL_CRITERIA: Criterion[] = [
     badgeText: '#e879f9',
     iconName: 'CaseSensitive',
     difficulty: 'standard',
-    matches: (s) => {
-      const last = s.name.trim().charAt(-1).toUpperCase();
-      return ['L'].includes(last);
-    },
+    matches: (s) => normalizeName(s.name.trim()).slice(-1) === 'L',
   },
   {
     id: 'ends-with-s',
@@ -664,10 +661,7 @@ export const ALL_CRITERIA: Criterion[] = [
     badgeText: '#e879f9',
     iconName: 'CaseSensitive',
     difficulty: 'standard',
-    matches: (s) => {
-      const last = s.name.trim().charAt(-1).toUpperCase();
-      return ['S'].includes(last);
-    },
+    matches: (s) => normalizeName(s.name.trim()).slice(-1) === 'S',
   },
   {
     id: 'ends-with-n',
@@ -679,10 +673,7 @@ export const ALL_CRITERIA: Criterion[] = [
     badgeText: '#e879f9',
     iconName: 'CaseSensitive',
     difficulty: 'standard',
-    matches: (s) => {
-      const last = s.name.trim().charAt(-1).toUpperCase();
-      return ['N'].includes(last);
-    },
+    matches: (s) => normalizeName(s.name.trim()).slice(-1) === 'N',
   },
   {
     id: 'ends-with-t',
@@ -694,10 +685,7 @@ export const ALL_CRITERIA: Criterion[] = [
     badgeText: '#e879f9',
     iconName: 'CaseSensitive',
     difficulty: 'standard',
-    matches: (s) => {
-      const last = s.name.trim().charAt(-1).toUpperCase();
-      return ['T'].includes(last);
-    },
+    matches: (s) => normalizeName(s.name.trim()).slice(-1) === 'T',
   },
   {
     id: 'ends-with-e',
@@ -709,10 +697,7 @@ export const ALL_CRITERIA: Criterion[] = [
     badgeText: '#e879f9',
     iconName: 'CaseSensitive',
     difficulty: 'standard',
-    matches: (s) => {
-      const last = s.name.trim().charAt(-1).toUpperCase();
-      return ['E'].includes(last);
-    },
+    matches: (s) => normalizeName(s.name.trim()).slice(-1) === 'E',
   },
 
   // --- NOMBRE DE LIGNES PAR ARRÊT ---
