@@ -651,7 +651,7 @@ export const ALL_CRITERIA: Criterion[] = [
     difficulty: 'standard',
     matches: (s) => {
       const last = s.name.trim().charAt(-1).toUpperCase();
-      return ['B', 'C', 'M'].includes(last);
+      return ['L'].includes(last);
     },
   },
 
