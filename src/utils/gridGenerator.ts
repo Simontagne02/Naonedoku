@@ -183,6 +183,19 @@ export function isValidCriteriaPair(
 }
 
 /**
+ * Mélange déterministe (Fisher-Yates) indépendant du moteur JS du navigateur
+ * (contrairement à Array.prototype.sort(() => rng() - 0.5) qui diffère entre Firefox/SpiderMonkey et Chrome/V8).
+ */
+function shuffleWithRng<T>(items: T[], rng: () => number): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+/**
  * Génère une grille Metrodoku 3x3 aléatoire ou quotidienne 100% solvable
  */
 export function generateMetrodokuGrid(
@@ -200,8 +213,8 @@ export function generateMetrodokuGrid(
   const maxAttempts = 500;
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     // Sélectionner 3 critères pour les lignes et 3 critères pour les colonnes
-    // On mélange le pool
-    const shuffled = [...pool].sort(() => rng() - 0.5);
+    // Mélange Fisher-Yates strictement déterministe entre tous les navigateurs
+    const shuffled = shuffleWithRng(pool, rng);
 
     // On évite d'avoir exactement le même critère en ligne et colonne
     // Et on s'assure d'une diversité (ex: au moins une ligne de transport)
