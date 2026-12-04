@@ -768,7 +768,7 @@ export const NANTES_STATIONS: Station[] = [
     "id": "sp-891",
     "name": "Bois Hardy",
     "commune": "Nantes",
-    "zone": "Sud Loire",
+    "zone": "Nord Loire",
     "lines": [
       "C20"
     ],
@@ -853,7 +853,7 @@ export const NANTES_STATIONS: Station[] = [
     "id": "sp-895",
     "name": "Bougainville",
     "commune": "Nantes",
-    "zone": "Sud Loire",
+    "zone": "Nord Loire",
     "lines": [
       "C20"
     ],
@@ -1127,7 +1127,7 @@ export const NANTES_STATIONS: Station[] = [
     "id": "sp-890",
     "name": "Carrière Misery",
     "commune": "Nantes",
-    "zone": "Sud Loire",
+    "zone": "Nord Loire",
     "lines": [
       "C20"
     ],
@@ -2229,7 +2229,7 @@ export const NANTES_STATIONS: Station[] = [
     "id": "sp-896",
     "name": "Fardière",
     "commune": "Nantes",
-    "zone": "Sud Loire",
+    "zone": "Nord Loire",
     "lines": [
       "C20"
     ],
@@ -2452,7 +2452,7 @@ export const NANTES_STATIONS: Station[] = [
     "id": "sp-62",
     "name": "Gare de Chantenay",
     "commune": "Nantes",
-    "zone": "Sud Loire",
+    "zone": "Nord Loire",
     "lines": [
       "C1",
       "C20"
@@ -3047,7 +3047,7 @@ export const NANTES_STATIONS: Station[] = [
     "id": "sp-1055",
     "name": "Janvraie",
     "commune": "Nantes",
-    "zone": "Sud Loire",
+    "zone": "Nord Loire",
     "lines": [
       "C20"
     ],
@@ -5128,7 +5128,7 @@ export const NANTES_STATIONS: Station[] = [
     "id": "sp-221",
     "name": "Saupin",
     "commune": "Nantes",
-    "zone": "Sud Loire",
+    "zone": "Nord Loire",
     "lines": [
       "C8"
     ],
